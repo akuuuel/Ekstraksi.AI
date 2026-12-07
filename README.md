@@ -36,9 +36,8 @@ Ekstraksi_AI/
 ├── .gitignore                         # Daftar file/folder yang diabaikan Git (.env, .venv, dll.)
 ├── KANBAN.md                          # Papan Kanban 10 kartu Sprint 1
 ├── Lembar Tugas Proyek Sprint 1.pdf   # Lembar kerja resmi MK230 Sprint 1
-├── Master_Prompt_Sprint_1_Kelompok_5.md
-├── PANDUAN_PENGISIAN_LEMBAR_KERJA.md  # Panduan pendamping pengisian lembar kerja resmi
 ├── README.md                          # Dokumentasi proyek dan panduan menjalankan program
+├── SLIDE_PRESENTASI_SPRINT_1.md       # Materi presentasi Sprint 1
 ├── core.py                            # Modul inti ekstraksi catatan + antarmuka CLI
 ├── requirements.txt                   # Daftar dependensi minimum Python
 └── tests/
@@ -54,6 +53,50 @@ Ekstraksi_AI/
 1. **Python 3.10 atau lebih baru** terpasang dan tersedia di terminal (`python --version`).
 2. **Git** terpasang untuk mengelola dan menyinkronkan repository tim.
 3. **API Key LLM** aktif dari provider yang mendukung endpoint OpenAI-compatible Chat Completions (misalnya OpenAI, Groq, OpenRouter, atau endpoint kompatibel lainnya).
+
+---
+
+## Panduan Cepat Setelah `git clone` (Untuk Anggota Kelompok)
+
+Supaya aman, file `.env` (API key) dan `.venv/` **tidak** diunggah ke GitHub. Setelah melakukan `git clone`, setiap anggota cukup menjalankan langkah ringkas ini agar program langsung siap dipakai:
+
+### Windows PowerShell
+```powershell
+git clone https://github.com/akuuuel/Ekstraksi.AI.git
+cd Ekstraksi.AI
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+*(Jika PowerShell memblokir aktivasi `.venv`, jalankan `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` sekali terlebih dahulu.)*
+
+### Git Bash
+```bash
+git clone https://github.com/akuuuel/Ekstraksi.AI.git
+cd Ekstraksi.AI
+python -m venv .venv
+source .venv/Scripts/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+### Isi `.env` Lokal Sebelum Menjalankan Program
+Buka file `.env` yang baru dibuat, lalu isi `LLM_API_KEY` (minta key kelompok lewat chat pribadi atau buat API key gratis di `console.groq.com`, **jangan** lewat GitHub). Untuk konfigurasi Groq yang dipakai kelompok:
+
+```env
+LLM_API_KEY=isi_api_key_groq_anda_di_sini
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_MODEL=openai/gpt-oss-20b
+LLM_TIMEOUT_SECONDS=30
+LLM_USE_JSON_MODE=true
+```
+
+Setelah `.env` disimpan, langsung jalankan:
+```bash
+python -m unittest discover -s tests -v
+python core.py
+```
 
 ---
 
@@ -180,7 +223,7 @@ python -m unittest discover -s tests -v
 ```
 
 ### 2. Pengujian Manual End-to-End melalui API Nyata (`U1`–`U3`)
-Uji unit tidak menggantikan uji API nyata. Setelah `.env` diisi API key yang valid, jalankan `python core.py` untuk menguji tiga skenario wajib (`U1` Normal, `U2` Parsial, `U3` Ekstrem/Ambigu) dan catat keluaran JSON aktualnya ke `PANDUAN_PENGISIAN_LEMBAR_KERJA.md` serta lembar tugas resmi.
+Uji unit tidak menggantikan uji API nyata. Setelah `.env` diisi API key yang valid, jalankan `python core.py` untuk menguji tiga skenario wajib (`U1` Normal, `U2` Parsial, `U3` Ekstrem/Ambigu) dan catat keluaran JSON aktualnya ke [Lembar Tugas Proyek Sprint 1.pdf](Lembar%20Tugas%20Proyek%20Sprint%201.pdf).
 
 ---
 
