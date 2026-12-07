@@ -11,17 +11,21 @@ Dokumen ini adalah panduan pendamping untuk membantu kelompok mengisi dokumen re
 
 Salin dan lengkapi placeholder berikut ke Bagian A lembar kerja resmi:
 
-- **Nama Kelompok:** `[Isi: Kelompok 5]`
-- **Kelas / Sesi:** `[Isi: Kelas / Sesi MK230]`
+- **Nama Kelompok:** `Kelompok 5`
+- **Mata Kuliah:** `MK Artificial Inteligent / Kecerdasan Buatan`
+- **Kelas / Sesi:** `[Isi: Kelas / Sesi]`
 - **Judul / Domain Proyek:** `Ekstraksi Ringkasan Catatan Harian Magang / Kerja Paruh Waktu`
-- **Tautan Repositori Git:** `[Isi: URL repositori GitHub tim, tanpa .env]`
+- **Tautan Repositori Git:** `https://github.com/akuuuel/Ekstraksi.AI`
 
 | No | NIM | Nama Lengkap Mahasiswa | Peran Tim (Lead / Anggota) |
 | --- | --- | --- | --- |
-| 1 | `[Isi NIM Ketua]` | `[Isi Nama Lengkap Ketua]` | `Ketua Tim / [Peran Teknis]` |
-| 2 | `[Isi NIM Anggota 2]` | `[Isi Nama Lengkap Anggota 2]` | `Anggota / [Peran Teknis]` |
-| 3 | `[Isi NIM Anggota 3]` | `[Isi Nama Lengkap Anggota 3]` | `Anggota / [Peran Teknis]` |
-| 4 | `[Isi NIM Anggota 4]` | `[Isi Nama Lengkap Anggota 4]` | `Anggota / [Peran Teknis]` |
+| 1 | `2024230059` | `Imran` | `Ketua Tim / Koordinasi Repo & Keamanan` |
+| 2 | `2024230086` | `Arsan Haqqani Ansari` | `Anggota / Lingkungan & Dokumentasi` |
+| 3 | `2024230047` | `Khairiyah Reski Amalia` | `Anggota / Modul core.py & Prompt` |
+| 4 | `2023230035` | `Muhammad Ilham Al-fikri` | `Anggota / Integrasi API & Validasi JSON` |
+| 5 | `2024230044` | `Muhammad Taufan Qurrahman` | `Anggota / Pengujian & Kanban` |
+
+*(Catatan: Lembar kerja PDF resmi hanya menyediakan 4 baris pada tabel Bagian A; tambahkan baris ke-5 atau catatan tambahan saat pengisian jika dosen meminta seluruh 5 anggota dicantumkan.)*
 
 ---
 
@@ -85,8 +89,8 @@ Status berikut diperbarui secara jujur berdasarkan bukti eksekusi lokal dan peng
 
 | No | Kriteria DoD | Bukti Verifikasi yang Ditunjukkan | Status Saat Ini |
 | --- | --- | --- | --- |
-| 1 | Repositori tim dapat di-clone | URL repositori aktif & seluruh anggota sudah melakukan `git pull` | **Belum Terpenuhi** (repo Git lokal di branch `master` sudah ada, tetapi URL remote GitHub & `git pull` semua anggota belum diverifikasi) |
-| 2 | Rahasia / kredensial aman | `.env` tidak ada di riwayat Git; `.gitignore` & `.env.example` benar | **Belum Terpenuhi / Perlu Cek Git** (`.gitignore` & `.env.example` benar dan `.env` lokal tidak tercetak di output; perlu cek `git status --ignored` & `git log` sebelum push) |
+| 1 | Repositori tim dapat di-clone | URL repositori aktif & seluruh anggota sudah melakukan `git pull` | **Sebagian Terpenuhi** (repo GitHub `https://github.com/akuuuel/Ekstraksi.AI` sudah aktif dan di-push; menunggu konfirmasi `git pull` semua anggota) |
+| 2 | Rahasia / kredensial aman | `.env` tidak ada di riwayat Git; `.gitignore` & `.env.example` benar | **Sebagian Terpenuhi** (`.gitignore` & `.env.example` benar dan `.env` lokal tidak tercetak di output; pastikan repo GitHub tidak memuat `.env`) |
 | 3 | Lingkungan dapat diulang | `venv` aktif & `pip install -r requirements.txt` berjalan sukses | **Terpenuhi (Lokal)** (`.venv` Python 3.14.4 aktif, `requests` & `python-dotenv` terinstal, `unittest` berjalan sukses; perlu uji ulang di komputer anggota lain) |
 | 4 | Otak sistem tersedia | `python core.py` berjalan di terminal dan menerima masukan | **Terpenuhi** (`python core.py` berjalan di terminal, menerima masukan multi-baris, dan `ekstraksi_catatan` teruji di `unittest`) |
 | 5 | *Prompt* proyek tertanam | Cuplikan `SYSTEM_PROMPT` sesuai skema proposal UTS tertanam di kode | **Terpenuhi (Dengan Catatan)** (`SYSTEM_PROMPT` tertanam di `core.py` dari Master Prompt; dokumen Proposal UTS tidak ditemukan di workspace sehingga belum dicocokkan langsung) |
@@ -113,9 +117,19 @@ Status berikut diperbarui secara jujur berdasarkan bukti eksekusi lokal dan peng
 ### Ruang Pengesahan Lembar Tugas Resmi (Diisi Manual Saat Pengumpulan)
 - **Disusun & Diverifikasi oleh Ketua Tim:**
   - Tanggal: `___________________________`
-  - Nama & Tanda Tangan: `( ____________________________________ )`
-  - NIM: `_______________________________`
+  - Nama & Tanda Tangan: `( Imran )` *(tandatangani manual di dokumen resmi)*
+  - NIM: `2024230059`
 - **Diperiksa saat Mentoring (Dosen / Asisten):**
   - Tanggal: `___________________________`
   - Nama & Tanda Tangan: `( ____________________________________ )`
   - Status: `[ ] Lulus DoD` `[ ] Perlu Revisi` *(hanya diisi oleh Dosen/Asisten)*
+
+---
+
+## F. Panduan Alur Demo Mentoring (3–5 Menit)
+
+1. **Menit 1 — Keamanan & Repository:** Tunjukkan `https://github.com/akuuuel/Ekstraksi.AI`, file `.gitignore`, `.env.example`, dan jelaskan bahwa `.env` hanya disimpan lokal.
+2. **Menit 2 — Arsitektur `core.py`:** Tunjukkan `SYSTEM_PROMPT`, kontrak `ekstraksi_catatan(catatan: str) -> dict`, pemanggilan API nyata (`requests.post` dengan `timeout`), validasi `json.loads()`, serta pemisahan CLI dalam `if __name__ == "__main__":`.
+3. **Menit 3 — Pengujian Otomatis:** Jalankan `python -m unittest discover -s tests -v` untuk membuktikan 16 unit test lulus.
+4. **Menit 4 — Demo Live API:** Jalankan `python core.py`, tempel contoh catatan `U1` atau `U2`, lalu tunjukkan hasil JSON valid di terminal.
+5. **Menit 5 — Tata Kelola:** Tunjukkan papan `KANBAN.md` dan tabel hasil `U1`–`U3` serta checklist DoD.

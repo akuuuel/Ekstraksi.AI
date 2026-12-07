@@ -12,14 +12,14 @@ Dokumen ini mencatat status aktual **10 kartu kerja Sprint 1** sesuai kolom waji
 - *(Kosong — seluruh 10 kartu Sprint 1 sudah masuk antrean kerja aktif)*
 
 ### To Do
-- **Kartu 10:** Review DoD dan persiapan demo *(menunggu pelengkapan identitas kelompok, screenshot final, push GitHub, dan latihan demo 3–5 menit)*
+- **Kartu 10:** Review DoD dan persiapan demo *(alur demo 3–5 menit sudah disiapkan di `PANDUAN_PENGISIAN_LEMBAR_KERJA.md`; tinggal melengkapi identitas anggota, screenshot final, dan mengisi PDF resmi)*
 
 ### In Progress
-- **Kartu 1:** Repository tim dan akses anggota *(Git lokal pada branch `master` sudah aktif, menunggu push ke remote GitHub tim dan `git pull` oleh semua anggota)*
-- **Kartu 4:** Keamanan kredensial *(`.env` lokal sudah dibuat dan berfungsi aman tanpa tercetak di terminal; perlu verifikasi `git status --ignored` dan `git log` sebelum push)*
+- **Kartu 1:** Repository tim dan akses anggota *(repository GitHub `https://github.com/akuuuel/Ekstraksi.AI` pada branch `main` sudah aktif dan di-push; menunggu konfirmasi `git clone`/`git pull` dari seluruh anggota)*
+- **Kartu 4:** Keamanan kredensial *(`.env` lokal aman tanpa tercetak di output dan tidak di-commit; pastikan tampilan repo GitHub bersih tanpa `.env` serta screenshot bebas rahasia)*
 
 ### Review
-- **Kartu 3:** `.gitignore` dan `.env.example` *(file sudah dibuat; menunggu pemeriksaan `git status --ignored` sebelum push)*
+- **Kartu 3:** `.gitignore` dan `.env.example` *(file sudah dibuat tanpa API key asli dan ter-push ke `main`; tinggal konfirmasi `git status --ignored` oleh tim)*
 - **Kartu 6:** `SYSTEM_PROMPT` sesuai proposal *(`SYSTEM_PROMPT` sudah teruji pada `U1`–`U3`; dokumen Proposal UTS tidak tersedia di workspace sehingga tetap perlu dicocokkan tim bila dokumen tersedia)*
 - **Kartu 9:** `README.md` dan tiga kasus pengujian *(`U1`, `U2`, `U3` lulus via API nyata dan `16/16` unit test lulus; menunggu verifikasi clone/instalasi dari `README.md` oleh anggota tim lain)*
 
@@ -35,13 +35,13 @@ Dokumen ini mencatat status aktual **10 kartu kerja Sprint 1** sesuai kolom waji
 
 | No | Kartu Kerja | Penanggung Jawab | Status Saat Ini | Bukti Penyelesaian & Kekurangan yang Tersisa |
 | --- | --- | --- | --- | --- |
-| 1 | Repository tim dan akses anggota | `[Anggota 1 - Ketua Tim]` | **In Progress** | Git lokal pada branch `master` terdeteksi di terminal; URL remote GitHub tim dan bukti `git pull` semua anggota belum tersedia. |
-| 2 | Virtual environment dan dependensi | `[Anggota 2]` | **Done** | `.venv` (Python 3.14.4) aktif, `requirements.txt` (`requests`, `python-dotenv`) terinstal, dan `python -m unittest discover -s tests -v` lulus (`Ran 16 tests in 0.016s - OK`). |
-| 3 | `.gitignore` dan `.env.example` | `[Anggota 2]` | **Review** | File `.gitignore` dan `.env.example` sudah dibuat tanpa API key asli; perlu dicek dengan `git status --ignored` sebelum push ke GitHub. |
-| 4 | Keamanan kredensial | `[Anggota 1 - Ketua Tim]` | **In Progress** | `.env` lokal sudah dibuat dan berfungsi tanpa mencetak rahasia ke terminal; perlu memastikan `.env` dan `pyrefly.toml` tidak masuk staging/riwayat commit (`git log`) serta screenshot bersih. |
-| 5 | Arsitektur dan kontrak fungsi `core.py` | `[Anggota 3]` | **Done** | `core.py` terpisah dari UI, fungsi `ekstraksi_catatan(catatan: str) -> dict` dapat diimpor tanpa memicu CLI (teruji di `unittest`), dan CLI berjalan normal di terminal. |
-| 6 | `SYSTEM_PROMPT` sesuai proposal | `[Anggota 3]` | **Review** | `SYSTEM_PROMPT` tertanam di `core.py` dan terbukti akurat pada `U1`–`U3`; dokumen Proposal UTS belum ada di workspace sehingga perlu dicek tim bila dokumen tersedia. |
-| 7 | Integrasi API LLM nyata dan timeout | `[Anggota 4]` | **Done** | `call_llm_api()` mengirim HTTP POST nyata ke API LLM (`https://api.groq.com/openai/v1`) dengan `timeout` eksplisit serta menangani error HTTP 429/404 secara aman tanpa membocorkan key. |
-| 8 | Parsing serta validasi JSON | `[Anggota 4]` | **Done** | `parse_and_validate_output()` dan `json.dumps` terverifikasi lulus 16/16 unit test serta menghasilkan JSON valid 4 atribut pada `U1`, `U2`, dan `U3`. |
-| 9 | `README.md` dan tiga kasus pengujian | `[Anggota 2 / Anggota 3]` | **Review** | `README.md` (15 poin) selesai, `16/16` unit test lulus, dan `U1`–`U3` lulus di terminal dengan keluaran aktual tercatat di `PANDUAN_PENGISIAN_LEMBAR_KERJA.md`; tinggal verifikasi clone/instalasi oleh anggota tim. |
-| 10 | Review DoD dan persiapan demo | `[Seluruh Anggota]` | **To Do** | Menunggu pengisian identitas anggota & hasil `U1`–`U3` ke PDF resmi, pengambilan screenshot terminal bersih, push ke GitHub, dan latihan demo 3–5 menit. |
+| 1 | Repository tim dan akses anggota | `Imran` (Ketua Tim) | **In Progress** | Repo GitHub `https://github.com/akuuuel/Ekstraksi.AI` (branch `main`, SHA-1) sudah aktif dan di-push; menunggu konfirmasi `git pull` seluruh anggota. |
+| 2 | Virtual environment dan dependensi | `Arsan Haqqani Ansari` | **Done** | `.venv` (Python 3.14.4) aktif, `requirements.txt` (`requests`, `python-dotenv`) terinstal, dan `python -m unittest discover -s tests -v` lulus (`Ran 16 tests in 0.016s - OK`). |
+| 3 | `.gitignore` dan `.env.example` | `Arsan Haqqani Ansari` | **Review** | File `.gitignore` dan `.env.example` sudah dibuat tanpa API key asli dan di-push ke `main`; menunggu pengecekan `git status --ignored` akhir. |
+| 4 | Keamanan kredensial | `Imran` (Ketua Tim) | **In Progress** | `.env` lokal aman dan tidak tercetak di terminal; tinggal memastikan repo GitHub & screenshot pengumpulan bebas dari `.env`/API key. |
+| 5 | Arsitektur dan kontrak fungsi `core.py` | `Khairiyah Reski Amalia` | **Done** | `core.py` terpisah dari UI, fungsi `ekstraksi_catatan(catatan: str) -> dict` dapat diimpor tanpa memicu CLI (teruji di `unittest`), dan CLI berjalan normal di terminal. |
+| 6 | `SYSTEM_PROMPT` sesuai proposal | `Khairiyah Reski Amalia` | **Review** | `SYSTEM_PROMPT` tertanam di `core.py` dan terbukti akurat pada `U1`–`U3`; dokumen Proposal UTS belum ada di workspace sehingga perlu dicek tim bila dokumen tersedia. |
+| 7 | Integrasi API LLM nyata dan timeout | `Muhammad Ilham Al-fikri` | **Done** | `call_llm_api()` mengirim HTTP POST nyata ke API LLM (`https://api.groq.com/openai/v1`) dengan `timeout` eksplisit serta menangani error HTTP 429/404 secara aman tanpa membocorkan key. |
+| 8 | Parsing serta validasi JSON | `Muhammad Ilham Al-fikri` | **Done** | `parse_and_validate_output()` dan `json.dumps` terverifikasi lulus 16/16 unit test serta menghasilkan JSON valid 4 atribut pada `U1`, `U2`, dan `U3`. |
+| 9 | `README.md` dan tiga kasus pengujian | `Muhammad Taufan Qurrahman` | **Review** | `README.md` (15 poin) selesai, `16/16` unit test lulus, dan `U1`–`U3` lulus di terminal dengan keluaran aktual tercatat di `PANDUAN_PENGISIAN_LEMBAR_KERJA.md`; tinggal verifikasi clone/instalasi oleh anggota tim. |
+| 10 | Review DoD dan persiapan demo | `Seluruh Anggota (Koord: Imran & Muhammad Taufan Qurrahman)` | **To Do** | Alur demo 3–5 menit sudah tersedia di `PANDUAN_PENGISIAN_LEMBAR_KERJA.md`; menunggu pengisian identitas anggota & hasil `U1`–`U3` ke PDF resmi serta screenshot terminal. |

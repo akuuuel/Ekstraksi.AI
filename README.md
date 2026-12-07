@@ -59,11 +59,11 @@ Ekstraksi_AI/
 
 ## Cara Clone Repository
 
-Jalankan perintah berikut setelah repository remote tim tersedia:
+Jalankan perintah berikut untuk mengunduh repository tim:
 
 ```bash
-git clone <URL_REPOSITORY_TIM_ANDA>
-cd Ekstraksi_AI
+git clone https://github.com/akuuuel/Ekstraksi.AI.git
+cd Ekstraksi.AI
 ```
 
 ---
