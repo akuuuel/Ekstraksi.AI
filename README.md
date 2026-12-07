@@ -39,6 +39,7 @@ Ekstraksi_AI/
 ├── README.md                          # Dokumentasi proyek dan panduan menjalankan program
 ├── SLIDE_PRESENTASI_SPRINT_1.md       # Materi presentasi Sprint 1
 ├── core.py                            # Modul inti ekstraksi catatan + antarmuka CLI
+├── mulai.py                           # Peluncur otomatis 1 perintah (.venv, deps, .env -> core.py)
 ├── requirements.txt                   # Daftar dependensi minimum Python
 └── tests/
     └── test_core.py                   # Pengujian unit lokal (non-API) untuk core.py
@@ -58,7 +59,18 @@ Ekstraksi_AI/
 
 ## Panduan Cepat Setelah `git clone` (Untuk Anggota Kelompok)
 
-Supaya aman, file `.env` (API key) dan `.venv/` **tidak** diunggah ke GitHub. Setelah melakukan `git clone`, setiap anggota cukup menjalankan langkah ringkas ini agar program langsung siap dipakai:
+Supaya aman, file `.env` (API key) dan `.venv/` **tidak** diunggah ke GitHub. Setelah melakukan `git clone`, gunakan peluncur otomatis **`mulai.py`** agar tidak perlu menyiapkan `.venv` dan `pip install` secara manual:
+
+```bash
+git clone https://github.com/akuuuel/Ekstraksi.AI.git
+cd Ekstraksi.AI
+python mulai.py
+```
+
+Saat dijalankan pertama kali, `mulai.py` otomatis membuat `.venv`, menginstal `requirements.txt`, dan menyalin `.env.example` menjadi `.env`. Anda tinggal mengisi `LLM_API_KEY` di file `.env` lokal lalu jalankan ulang `python mulai.py`.
+
+<details>
+<summary>Atau langkah manual satu per satu (PowerShell / Git Bash)</summary>
 
 ### Windows PowerShell
 ```powershell
@@ -81,8 +93,10 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
+</details>
+
 ### Isi `.env` Lokal Sebelum Menjalankan Program
-Buka file `.env` yang baru dibuat, lalu isi `LLM_API_KEY` (minta key kelompok lewat chat pribadi atau buat API key gratis di `console.groq.com`, **jangan** lewat GitHub). Untuk konfigurasi Groq yang dipakai kelompok:
+Buka file `.env` yang baru dibuat, lalu isi `LLM_API_KEY` (minta key kelompok lewat chat pribadi atau buat API key gratis di `console.groq.com`, **jangan** lewat GitHub). Nilai default di `.env.example` sudah disesuaikan dengan konfigurasi Groq yang dipakai kelompok:
 
 ```env
 LLM_API_KEY=isi_api_key_groq_anda_di_sini
@@ -94,9 +108,9 @@ LLM_USE_JSON_MODE=true
 
 Setelah `.env` disimpan, langsung jalankan:
 ```bash
-python -m unittest discover -s tests -v
-python core.py
+python mulai.py
 ```
+*(Atau dengan `.venv` aktif: `python -m unittest discover -s tests -v` dan `python core.py`.)*
 
 ---
 
