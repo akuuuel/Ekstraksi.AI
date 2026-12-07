@@ -19,13 +19,10 @@ Salin dan lengkapi placeholder berikut ke Bagian A lembar kerja resmi:
 
 | No | NIM | Nama Lengkap Mahasiswa | Peran Tim (Lead / Anggota) |
 | --- | --- | --- | --- |
-| 1 | `2024230059` | `Imran` | `Ketua Tim / Koordinasi Repo & Keamanan` |
-| 2 | `2024230086` | `Arsan Haqqani Ansari` | `Anggota / Lingkungan & Dokumentasi` |
-| 3 | `2024230047` | `Khairiyah Reski Amalia` | `Anggota / Modul core.py & Prompt` |
-| 4 | `2023230035` | `Muhammad Ilham Al-fikri` | `Anggota / Integrasi API & Validasi JSON` |
-| 5 | `2024230044` | `Muhammad Taufan Qurrahman` | `Anggota / Pengujian & Kanban` |
-
-*(Catatan: Lembar kerja PDF resmi hanya menyediakan 4 baris pada tabel Bagian A; tambahkan baris ke-5 atau catatan tambahan saat pengisian jika dosen meminta seluruh 5 anggota dicantumkan.)*
+| 1 | `2024230059` | `Imran` | `Ketua Tim / Koordinasi Repo, Keamanan, & Core Logic` |
+| 2 | `2024230086` | `Arsan Haqqani Ansari` | `Anggota / Lingkungan, Integrasi API, & Dokumentasi` |
+| 3 | `2024230044` | `Muhammad Taufan Qurrahman` | `Anggota / Validasi JSON, Pengujian, & Kanban` |
+| 4 | `-` | `-` | `-` |
 
 ---
 
